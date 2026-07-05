@@ -1,0 +1,60 @@
+# RECIK 极端天气模拟插件配置
+# Version: 1.0.0
+# Paper 1.21.2
+
+# 天气调度配置
+weather:
+  # 天气间隔（游戏日）
+  interval:
+    min-days: 30    # 最短间隔
+    max-days: 90    # 最长间隔
+
+  # 是否广播天气预报
+  announce-interval: true
+
+  # 天气持续时长范围（游戏日）- 自动触发的天气随机在此范围内
+  duration:
+    min-days: 0.5   # 最短 0.5 游戏日（10分钟）
+    max-days: 2.0   # 最长 2 游戏日（40分钟）
+
+  # 飓风配置
+  hurricane:
+    warning-seconds: 60        # 预警时间（秒）
+    wind-strength: 1.5         # 风力强度（受强度等级乘数影响）
+    lightning-interval: 40     # 闪电间隔（tick）
+
+  # 酸雨配置
+  acid-rain:
+    warning-seconds: 60        # 预警时间（秒）
+    damage: 2.0                # 每次伤害值（受强度等级乘数影响）
+    damage-interval: 60        # 伤害间隔（tick）
+    corrode-armor: true        # 是否腐蚀装备
+    pollute-ground: true       # 是否污染地面
+
+  # 海啸配置
+  tsunami:
+    warning-seconds: 60        # 预警时间（秒）
+    wave-height: 3.0           # 浪高
+    push-force: 2.0            # 推力强度（受强度等级乘数影响）
+    destroy-coast: true        # 是否破坏海岸
+
+  # 极寒配置
+  blizzard:
+    warning-seconds: 60        # 预警时间（秒）
+    cold-damage: 1.5           # 冻伤伤害值（受强度等级乘数影响）
+    cold-interval: 80          # 冻伤间隔（tick）
+    freeze-water: true         # 是否冻结水面
+    accumulate-snow: true      # 是否积雪
+
+  # 沙尘暴配置
+  sandstorm:
+    warning-seconds: 60        # 预警时间（秒）
+    damage: 1.5                # 每次伤害值（受强度等级乘数影响）
+    damage-interval: 80        # 伤害间隔（tick）
+    push-force: 1.0            # 推力强度（受强度等级乘数影响）
+    damage-armor: true          # 是否消耗装备耐久
+
+# 天气强度等级说明（自动触发时随机选择）:
+#   低 (LOW)   - 伤害 x0.5
+#   中 (MEDIUM) - 伤害 x1.0
+#   高 (HIGH)  - 伤害 x1.8

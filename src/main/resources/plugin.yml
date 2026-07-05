@@ -1,0 +1,21 @@
+name: RECIK
+version: '${version}'
+main: com.recik.RecikPlugin
+description: '${description}'
+api-version: '1.21.2'
+author: RECIK Team
+
+commands:
+  recik:
+    description: RECIK 极端天气插件主命令
+    usage: /recik [help|status|force|stop|skip|intensity|reload|version]
+    aliases: [rk]
+    permission: recik.use
+
+permissions:
+  recik.use:
+    description: 允许使用 /recik 命令查看天气状态
+    default: true
+  recik.admin:
+    description: 允许管理员操作（强制触发、停止、重载）
+    default: op
